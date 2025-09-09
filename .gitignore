@@ -1,0 +1,13 @@
+# === FRONTEND (React) ===
+frontend/node_modules/
+frontend/build/
+frontend/.env
+
+# === BACKEND (Spring Boot - Java) ===
+backend/target/
+backend/.idea/
+backend/.env
+
+# === General ===
+*.log
+.DS_Store

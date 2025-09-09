@@ -1,0 +1,63 @@
+<mat-card *ngIf="user"  >
+  <mat-card> 
+     <h1 class="mt20 ml20">Your Profile Details</h1> 
+  
+   <mat-card-content>
+      <div class="bootstrap-wrapper">
+        <div class="container">
+          <div class="container text-center">
+            <img
+              src="https://media.istockphoto.com/id/1341046662/vector/picture-profile-icon-human-or-people-sign-and-symbol-for-template-design.jpg?s=612x612&w=0&k=20&c=A7z3OK0fElK3tFntKObma-3a7PyO8_2xxW0jtmjzT78="
+              alt="" class="profile-image">
+            
+            <h1 class="mt20">{{login.getUser().firstName}} {{login.getUser().lastName}}</h1>
+          </div>
+           <div class="row">
+            <div class="col-md-10 offset-md-1">
+  
+              <table class="table text-center">
+                
+  
+                <tr>
+                  <td>Username</td>
+                <td>{{login.getUser().username}}</td>
+                </tr>
+  
+               
+                <tr>
+                  <td>Userid</td>
+                  <td>EXAM{{login.getUser().id}}</td>
+                </tr>
+  
+                
+  
+                <tr>
+                  <td>Phone</td>
+                  <td>{{login.getUser().phone}}</td>
+                </tr>
+                <tr>
+                  <td>Role</td>
+                  <td>{{login.getUser().authorities[0].authority}}</td>
+                </tr>
+  
+  
+                <tr>
+                  <td>Status</td>
+                  <td>{{login.getUser().enabled?"ACTIVE":"NOT ACTIVE"}}</td>
+                </tr>
+  
+              </table>
+  
+            </div> 
+          </div>
+        </div>
+      </div>
+  
+  
+    </mat-card-content>  
+
+  <mat-card-actions class="center">
+  <button mat-raised-button color="primary" class="mr20">UPDATE</button>
+  <button mat-raised-button color="accent">SHARE</button> 
+  </mat-card-actions>  
+   </mat-card>

@@ -1,0 +1,5 @@
+.example-header-image{
+  /* background-image: url("../../../../assets/score.png"); */
+  background-image: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRuNEDLuWTcuKxWTvv118WyLrOLayrFbsiyGQ&s");
+  background-size: cover;
+}

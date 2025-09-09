@@ -1,0 +1,193 @@
+<html>
+<head>
+<title>JwtUtils.java</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #7a7e85;}
+.s1 { color: #bcbec4;}
+.s2 { color: #cf8e6d;}
+.s3 { color: #bcbec4;}
+.s4 { color: #2aacb8;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+JwtUtils.java</font>
+</center></td></tr></table>
+<pre><span class="s0">//package com.example.demo.config;</span>
+<span class="s0">//</span>
+<span class="s0">//import io.jsonwebtoken.Claims;</span>
+<span class="s0">//import io.jsonwebtoken.Jwts;</span>
+<span class="s0">//import io.jsonwebtoken.Jwts.*;</span>
+<span class="s0">//import io.jsonwebtoken.SignatureAlgorithm;</span>
+<span class="s0">//import org.springframework.security.core.userdetails.UserDetails;</span>
+<span class="s0">//import org.springframework.stereotype.Component;</span>
+<span class="s0">//</span>
+<span class="s0">//import java.util.Date;</span>
+<span class="s0">//import java.util.HashMap;</span>
+<span class="s0">//import java.util.Map;</span>
+<span class="s0">//import java.util.function.Function;</span>
+<span class="s0">//</span>
+<span class="s0">//import static io.jsonwebtoken.Jwts.*;</span>
+<span class="s0">//import static io.jsonwebtoken.Jwts.builder;</span>
+<span class="s0">//import static io.jsonwebtoken.Jwts.parser;</span>
+
+<span class="s0">//</span>
+<span class="s2">package </span><span class="s1">com</span><span class="s3">.</span><span class="s1">example</span><span class="s3">.</span><span class="s1">demo</span><span class="s3">.</span><span class="s1">config</span><span class="s3">;</span>
+
+<span class="s0">//import jdk.internal.org.jline.reader.LineReaderBuilder;</span>
+<span class="s2">import </span><span class="s1">io</span><span class="s3">.</span><span class="s1">jsonwebtoken</span><span class="s3">.</span><span class="s1">Claims</span><span class="s3">;</span>
+<span class="s2">import </span><span class="s1">org</span><span class="s3">.</span><span class="s1">springframework</span><span class="s3">.</span><span class="s1">stereotype</span><span class="s3">.</span><span class="s1">Service</span><span class="s3">;</span>
+
+<span class="s0">/////////////////////////////////////////////////////////</span>
+<span class="s2">import </span><span class="s1">io</span><span class="s3">.</span><span class="s1">jsonwebtoken</span><span class="s3">.</span><span class="s1">Jwts</span><span class="s3">;</span>
+<span class="s2">import </span><span class="s1">io</span><span class="s3">.</span><span class="s1">jsonwebtoken</span><span class="s3">.</span><span class="s1">SignatureAlgorithm</span><span class="s3">;</span>
+<span class="s2">import </span><span class="s1">io</span><span class="s3">.</span><span class="s1">jsonwebtoken</span><span class="s3">.</span><span class="s1">security</span><span class="s3">.</span><span class="s1">Keys</span><span class="s3">;</span>
+
+<span class="s2">import </span><span class="s1">java</span><span class="s3">.</span><span class="s1">security</span><span class="s3">.</span><span class="s1">Key</span><span class="s3">;</span>
+<span class="s2">import </span><span class="s1">java</span><span class="s3">.</span><span class="s1">util</span><span class="s3">.</span><span class="s1">Date</span><span class="s3">;</span>
+
+
+
+
+<span class="s0">////</span>
+<span class="s1">@Service</span>
+<span class="s2">public class </span><span class="s1">JwtUtils</span>
+
+<span class="s0">// new code</span>
+ <span class="s3">{</span>
+
+    <span class="s2">private static final </span><span class="s1">Key key </span><span class="s3">= </span><span class="s1">Keys</span><span class="s3">.</span><span class="s1">secretKeyFor</span><span class="s3">(</span><span class="s1">SignatureAlgorithm</span><span class="s3">.</span><span class="s1">HS256</span><span class="s3">); </span><span class="s0">// Symmetric key</span>
+    <span class="s2">private static final long </span><span class="s1">EXPIRATION_TIME </span><span class="s3">= </span><span class="s4">86400000</span><span class="s3">; </span><span class="s0">// 1 day in milliseconds</span>
+    <span class="s2">private </span><span class="s1">String secret</span><span class="s3">;</span>
+
+    <span class="s2">public static </span><span class="s1">String generateToken</span><span class="s3">(</span><span class="s1">String username</span><span class="s3">) {</span>
+        <span class="s2">return </span><span class="s1">Jwts</span><span class="s3">.</span><span class="s1">builder</span><span class="s3">()</span>
+                <span class="s3">.</span><span class="s1">setSubject</span><span class="s3">(</span><span class="s1">username</span><span class="s3">)</span>
+                <span class="s3">.</span><span class="s1">setIssuedAt</span><span class="s3">(</span><span class="s2">new </span><span class="s1">Date</span><span class="s3">())</span>
+                <span class="s3">.</span><span class="s1">setExpiration</span><span class="s3">(</span><span class="s2">new </span><span class="s1">Date</span><span class="s3">(</span><span class="s1">System</span><span class="s3">.</span><span class="s1">currentTimeMillis</span><span class="s3">() + </span><span class="s1">EXPIRATION_TIME</span><span class="s3">))</span>
+                <span class="s3">.</span><span class="s1">signWith</span><span class="s3">(</span><span class="s1">key</span><span class="s3">)</span>
+                <span class="s3">.</span><span class="s1">compact</span><span class="s3">();</span>
+    <span class="s3">}</span>
+
+
+    <span class="s2">public static boolean </span><span class="s1">validateToken</span><span class="s3">(</span><span class="s1">String token</span><span class="s3">, </span><span class="s1">String username</span><span class="s3">) {</span>
+        <span class="s1">String subject </span><span class="s3">= </span><span class="s1">Jwts</span><span class="s3">.</span><span class="s1">parser</span><span class="s3">()</span>
+                <span class="s3">.</span><span class="s1">setSigningKey</span><span class="s3">(</span><span class="s1">key</span><span class="s3">)</span>
+                <span class="s3">.</span><span class="s1">build</span><span class="s3">()</span>
+                <span class="s3">.</span><span class="s1">parseClaimsJws</span><span class="s3">(</span><span class="s1">token</span><span class="s3">)</span>
+                <span class="s3">.</span><span class="s1">getBody</span><span class="s3">()</span>
+                <span class="s3">.</span><span class="s1">getSubject</span><span class="s3">();</span>
+        <span class="s2">return </span><span class="s1">subject</span><span class="s3">.</span><span class="s1">equals</span><span class="s3">(</span><span class="s1">username</span><span class="s3">) &amp;&amp; !</span><span class="s1">isTokenExpired</span><span class="s3">(</span><span class="s1">token</span><span class="s3">);</span>
+    <span class="s3">}</span>
+
+    <span class="s2">public static boolean </span><span class="s1">isTokenExpired</span><span class="s3">(</span><span class="s1">String token</span><span class="s3">) {</span>
+        <span class="s1">Date expiration </span><span class="s3">= </span><span class="s1">Jwts</span><span class="s3">.</span><span class="s1">parser</span><span class="s3">()</span>
+                <span class="s3">.</span><span class="s1">setSigningKey</span><span class="s3">(</span><span class="s1">key</span><span class="s3">)</span>
+                <span class="s3">.</span><span class="s1">build</span><span class="s3">()</span>
+                <span class="s3">.</span><span class="s1">parseClaimsJws</span><span class="s3">(</span><span class="s1">token</span><span class="s3">)</span>
+                <span class="s3">.</span><span class="s1">getBody</span><span class="s3">()</span>
+                <span class="s3">.</span><span class="s1">getExpiration</span><span class="s3">();</span>
+        <span class="s2">return </span><span class="s1">expiration</span><span class="s3">.</span><span class="s1">before</span><span class="s3">(</span><span class="s2">new </span><span class="s1">Date</span><span class="s3">());</span>
+    <span class="s3">}</span>
+
+     <span class="s2">public </span><span class="s1">String extractUsername</span><span class="s3">(</span><span class="s1">String jwtToken</span><span class="s3">) {</span>
+         <span class="s2">return </span><span class="s1">jwtToken</span><span class="s3">;</span>
+     <span class="s3">}</span>
+ <span class="s3">}</span>
+
+
+
+
+<span class="s0">//</span>
+<span class="s0">//    private String SECRET_KEY = &quot;examportal&quot;;</span>
+<span class="s0">//    private Object token;</span>
+<span class="s0">//</span>
+<span class="s0">//</span>
+<span class="s0">//    public JwtUtils() {</span>
+<span class="s0">////        KeyGenerator keyGen = null;</span>
+<span class="s0">//        try {</span>
+<span class="s0">//            KeyGenerator keyGen = KeyGenerator.getInstance(&quot;HmacSHA256&quot;);</span>
+<span class="s0">//            SecretKey sk = keyGen.generateKey();</span>
+<span class="s0">//            SECRET_KEY = Base64.getEncoder().encodeToString(sk.getEncoded());</span>
+<span class="s0">//        } catch (NoSuchAlgorithmException e) {</span>
+<span class="s0">//            throw new RuntimeException(e);</span>
+<span class="s0">//        }</span>
+<span class="s0">//</span>
+<span class="s0">//</span>
+<span class="s0">//    }</span>
+<span class="s0">//</span>
+<span class="s0">//    //</span>
+<span class="s0">////    //    private LineReaderBuilder Jwts;</span>
+<span class="s0">//    public String extractUsername(String token) {</span>
+<span class="s0">//        return extractClaim(token, Claims::getSubject);</span>
+<span class="s0">//    }</span>
+<span class="s0">//</span>
+<span class="s0">//    public Date extractExpiration(String token) {</span>
+<span class="s0">//        return extractClaim(token, Claims::getExpiration);</span>
+<span class="s0">//    }</span>
+<span class="s0">//</span>
+<span class="s0">//    public &lt;T&gt; T extractClaim(String token, Function&lt;Claims, T&gt; claimsResolver) {</span>
+<span class="s0">//        final Claims claims = extractAllClaims(token);</span>
+<span class="s0">//        return claimsResolver.apply(claims);</span>
+<span class="s0">//    }</span>
+<span class="s0">//</span>
+<span class="s0">//    private Claims extractAllClaims(String token) {</span>
+<span class="s0">//        return Jwts.parser().verifyWith(getKey()).build().parseSignedClaims(token).getPayload();</span>
+<span class="s0">////        Jwts.parser().setSigningKey(secret).build().parseClaimsJws(token).getBody();</span>
+<span class="s0">//    }</span>
+<span class="s0">//</span>
+<span class="s0">//    private Boolean isTokenExpired(String token) {</span>
+<span class="s0">//        return extractExpiration(token).before(new Date());</span>
+<span class="s0">//    }</span>
+<span class="s0">//</span>
+<span class="s0">//    public String generateToken(UserDetails userDetails) {</span>
+<span class="s0">//        Map&lt;String, Object&gt; claims = new HashMap&lt;&gt;();</span>
+<span class="s0">//        return createToken(claims, userDetails.getUsername(), token);</span>
+<span class="s0">//    }</span>
+<span class="s0">//</span>
+<span class="s0">//</span>
+<span class="s0">//    private String createToken(Map&lt;String, Object&gt; claims, String subject, Object token) {</span>
+<span class="s0">//</span>
+<span class="s0">//</span>
+<span class="s0">//        return</span>
+<span class="s0">//                Jwts.builder()</span>
+<span class="s0">//                        .claims((Map&lt;String, Object&gt;) token)</span>
+<span class="s0">//                        .subject(subject)</span>
+<span class="s0">//                        .issuedAt(new Date(System.currentTimeMillis()))</span>
+<span class="s0">//                        .expiration(new Date(System.currentTimeMillis() + 1000 * 60 * 60 * 10))</span>
+<span class="s0">////                        .signWith(getKey())</span>
+<span class="s0">//                        .signWith(SignatureAlgorithm.HS256, SECRET_KEY.getBytes())</span>
+<span class="s0">//                        .compact();</span>
+<span class="s0">//</span>
+<span class="s0">//    }</span>
+<span class="s0">//</span>
+<span class="s0">//</span>
+<span class="s0">//    private SecretKey getKey() {</span>
+<span class="s0">//        byte[] keyBytes = Decoders.BASE64.decode(SECRET_KEY);</span>
+<span class="s0">//        return Keys.hmacShaKeyFor(keyBytes);</span>
+<span class="s0">//    }</span>
+<span class="s0">//</span>
+<span class="s0">//</span>
+<span class="s0">//    //</span>
+<span class="s0">//    public Boolean validateToken(String token, UserDetails userDetails) {</span>
+<span class="s0">//        final String username = extractUsername(token);</span>
+<span class="s0">//        return (username.equals(userDetails.getUsername()) &amp;&amp; !isTokenExpired(token));</span>
+<span class="s0">//    }</span>
+
+<span class="s0">//</span>
+
+    
+    
+    
+    
+
+
+
+
+
+</pre>
+</body>
+</html>
